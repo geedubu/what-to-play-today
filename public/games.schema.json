@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/what-to-play-today/games.schema.json",
+  "title": "WHAT TO PLAY TODAY games feed",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["updatedAt", "isSampleData", "games"],
+  "properties": {
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp shown in the header as Last updated. CATCH UP should set this on every sync."
+    },
+    "isSampleData": {
+      "type": "boolean",
+      "description": "true while the feed still contains placeholder listings. Set to false after the first live sync so the sample banner disappears."
+    },
+    "games": {
+      "type": "array",
+      "description": "Game listings. The app sorts newest spottedAt first and groups by local calendar day.",
+      "items": { "$ref": "#/$defs/game" }
+    }
+  },
+  "$defs": {
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "url",
+        "releaseType",
+        "platform",
+        "genre",
+        "description",
+        "creatorName",
+        "creatorBio",
+        "creatorUrl",
+        "thumbnailUrl",
+        "sourceUrl",
+        "sourceLabel",
+        "spottedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable unique id. Keep it unchanged across updates."
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Direct http(s) URL opened by Play / View."
+        },
+        "releaseType": {
+          "type": "string",
+          "enum": ["demo", "browser", "early-private", "full"]
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["steam", "itch", "spawn", "vibe-coding", "web", "other"]
+        },
+        "genre": { "type": "string", "minLength": 1 },
+        "description": {
+          "type": "string",
+          "description": "One or two concise sentences. Cards clamp this to two lines."
+        },
+        "creatorName": { "type": "string", "minLength": 1 },
+        "creatorBio": {
+          "type": "string",
+          "description": "Short creator description, e.g. Solo indie dev. Use an empty string if unknown."
+        },
+        "creatorUrl": {
+          "type": "string",
+          "description": "http(s) profile URL, or an empty string if none."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "http(s) image URL, a site-relative path such as /thumbnails/example.svg, or an empty string to use the fallback graphic."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "http(s) URL of the post or thread where the game was found, or an empty string."
+        },
+        "sourceLabel": {
+          "type": "string",
+          "description": "Short source label such as X post. Use an empty string if there is no source."
+        },
+        "spottedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 time the game was spotted. Used for newest-first order and day grouping."
+        }
+      }
+    }
+  }
+}
