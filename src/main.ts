@@ -11,45 +11,13 @@ import {
   type ReleaseType,
 } from "./types";
 
-const RELEASE_FILTERS: Array<{ id: "all" | ReleaseType; label: string }> = [
-  { id: "all", label: "All" },
-  ...RELEASE_TYPES.map((id) => ({ id, label: RELEASE_LABELS[id] })),
-];
-
-const PLATFORM_FILTERS: Array<{ id: "all" | Platform; label: string }> = [
-  { id: "all", label: "All" },
-  ...PLATFORMS.map((id) => ({ id, label: PLATFORM_LABELS[id] })),
-];
-
-const STATS_PLATFORM_ORDER: Platform[] = [
-  "web",
-  "vibe-coding",
-  "spawn",
-  "itch",
-  "steam",
-  "other",
-];
-
-const STATS_RELEASE_ORDER: ReleaseType[] = ["browser", "demo", "early-private", "full"];
-
-const STATS_RELEASE_LABELS: Record<ReleaseType, string> = {
-  browser: "Browser",
-  demo: "Demo",
-  "early-private": "Early / Private",
-  full: "Full",
-};
-
 type Filters = {
   query: string;
-  releaseType: "all" | ReleaseType;
-  platform: "all" | Platform;
   genre: string;
 };
 
 const state: Filters = {
   query: "",
-  releaseType: "all",
-  platform: "all",
   genre: "all",
 };
 
@@ -81,7 +49,6 @@ function renderApp(root: HTMLDivElement, data: GamesFile): void {
   const page = el("div", "page");
   page.append(
     renderHero(data),
-    renderStats(data.games),
     ...(data.isSampleData ? [renderBanner()] : []),
     renderToolbar(data.games),
   );
@@ -114,61 +81,17 @@ function renderHero(data: GamesFile): HTMLElement {
   return hero;
 }
 
-function renderStats(games: Game[]): HTMLElement {
-  const stats = el("section", "stats");
-  stats.id = "catalog-stats";
-  stats.setAttribute("aria-label", "Catalog totals");
-
-  const total = games.length;
-  const heading = el("div", "stats-heading");
-  heading.append(
-    textEl("p", "stats-total", total === 1 ? "1 Game" : `${total} Games`),
-    textEl("p", "stats-filter", `Showing ${total} of ${total}`),
-  );
-  heading.querySelector(".stats-filter")?.setAttribute("hidden", "");
-
-  const platformCounts = countBy(games, (game) => game.platform);
-  const releaseCounts = countBy(games, (game) => game.releaseType);
-
-  stats.append(
-    heading,
-    statsGroup(
-      "Platforms",
-      STATS_PLATFORM_ORDER.flatMap((platform) => {
-        const count = platformCounts.get(platform) ?? 0;
-        return count > 0 ? [`${PLATFORM_LABELS[platform]} ${count}`] : [];
-      }),
-    ),
-    statsGroup(
-      "Release types",
-      STATS_RELEASE_ORDER.flatMap((releaseType) => {
-        const count = releaseCounts.get(releaseType) ?? 0;
-        return count > 0 ? [`${STATS_RELEASE_LABELS[releaseType]} ${count}`] : [];
-      }),
-    ),
-  );
-
-  return stats;
-}
-
-function statsGroup(label: string, items: string[]): HTMLElement {
-  const group = el("div", "stats-group");
-  group.append(textEl("p", "stats-label", label));
-  const row = el("div", "stats-pills");
-  for (const item of items) {
-    row.append(textEl("span", "stats-pill", item));
+function catalogCountLabel(visibleCount: number, totalCount: number): string {
+  if (filtersActive()) {
+    return `${visibleCount} / ${totalCount} Games`;
   }
-  group.append(row);
-  return group;
+  return totalCount === 1 ? "1 Game" : `${totalCount} Games`;
 }
 
-function updateStatsFilter(visibleCount: number, totalCount: number): void {
-  const filter = document.querySelector<HTMLElement>(".stats-filter");
-  if (!filter) return;
-
-  const active = filtersActive();
-  filter.hidden = !active;
-  filter.textContent = `Showing ${visibleCount} of ${totalCount}`;
+function updateCatalogCount(visibleCount: number, totalCount: number): void {
+  const count = document.querySelector<HTMLElement>("#catalog-count");
+  if (!count) return;
+  count.textContent = catalogCountLabel(visibleCount, totalCount);
 }
 
 function renderBanner(): HTMLElement {
@@ -181,7 +104,11 @@ function renderBanner(): HTMLElement {
 
 function renderToolbar(games: Game[]): HTMLElement {
   const toolbar = el("section", "toolbar");
-  toolbar.setAttribute("aria-label", "Search and filters");
+  toolbar.setAttribute("aria-label", "Catalog count, search, and genre");
+
+  const count = textEl("p", "catalog-count", catalogCountLabel(games.length, games.length));
+  count.id = "catalog-count";
+  count.setAttribute("aria-live", "polite");
 
   const search = document.createElement("input");
   search.className = "search";
@@ -191,37 +118,8 @@ function renderToolbar(games: Game[]): HTMLElement {
   search.setAttribute("aria-label", "Search title, creator, description, genre, or platform");
   search.autocomplete = "off";
 
-  const searchRow = el("div", "search-row");
-  searchRow.append(search, genreSelect(games));
-
-  toolbar.append(
-    searchRow,
-    chipRow("Release", "releaseType", RELEASE_FILTERS),
-    chipRow("Platform", "platform", PLATFORM_FILTERS),
-  );
+  toolbar.append(count, search, genreSelect(games));
   return toolbar;
-}
-
-function chipRow<T extends string>(
-  label: string,
-  key: "releaseType" | "platform",
-  options: Array<{ id: T; label: string }>,
-): HTMLElement {
-  const row = el("div", "filter-row");
-  row.append(textEl("span", "filter-label", label));
-
-  for (const option of options) {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "chip";
-    chip.dataset.filter = key;
-    chip.dataset.value = option.id;
-    chip.textContent = option.label;
-    chip.setAttribute("aria-pressed", String(state[key] === option.id));
-    row.append(chip);
-  }
-
-  return row;
 }
 
 function genreSelect(games: Game[]): HTMLSelectElement {
@@ -255,23 +153,6 @@ function bindToolbar(redraw: () => void): void {
     state.genre = genre.value;
     redraw();
   });
-
-  document.querySelectorAll<HTMLButtonElement>(".chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const key = chip.dataset.filter;
-      const value = chip.dataset.value;
-      if ((key !== "releaseType" && key !== "platform") || !value) return;
-      if (key === "releaseType") {
-        state.releaseType = value as Filters["releaseType"];
-      } else {
-        state.platform = value as Filters["platform"];
-      }
-      document.querySelectorAll<HTMLButtonElement>(`.chip[data-filter="${key}"]`).forEach((other) => {
-        other.setAttribute("aria-pressed", String(other.dataset.value === value));
-      });
-      redraw();
-    });
-  });
 }
 
 function renderFeed(feed: HTMLElement, games: Game[], redraw: () => void): void {
@@ -279,19 +160,8 @@ function renderFeed(feed: HTMLElement, games: Game[], redraw: () => void): void 
     .filter(matchesFilters)
     .sort((a, b) => Date.parse(b.spottedAt) - Date.parse(a.spottedAt));
 
-  updateStatsFilter(visible.length, games.length);
+  updateCatalogCount(visible.length, games.length);
   feed.replaceChildren();
-  feed.append(
-    textEl(
-      "p",
-      "result-meta",
-      filtersActive()
-        ? `Showing ${visible.length} of ${games.length}`
-        : visible.length === 1
-          ? "1 game"
-          : `${visible.length} games`,
-    ),
-  );
 
   if (visible.length === 0) {
     feed.append(emptyState(redraw));
@@ -406,8 +276,6 @@ function renderMeta(game: Game): HTMLElement {
 }
 
 function matchesFilters(game: Game): boolean {
-  if (state.releaseType !== "all" && game.releaseType !== state.releaseType) return false;
-  if (state.platform !== "all" && game.platform !== state.platform) return false;
   if (state.genre !== "all" && game.genre !== state.genre) return false;
 
   const query = state.query.trim().toLowerCase();
@@ -430,12 +298,7 @@ function matchesFilters(game: Game): boolean {
 }
 
 function filtersActive(): boolean {
-  return (
-    state.query.trim() !== "" ||
-    state.releaseType !== "all" ||
-    state.platform !== "all" ||
-    state.genre !== "all"
-  );
+  return state.query.trim() !== "" || state.genre !== "all";
 }
 
 function groupByDay(games: Game[]): Array<[string, Game[]]> {
@@ -592,17 +455,12 @@ function emptyState(redraw: () => void): HTMLElement {
   clear.textContent = "Clear filters";
   clear.addEventListener("click", () => {
     state.query = "";
-    state.releaseType = "all";
-    state.platform = "all";
     state.genre = "all";
 
     const search = document.querySelector<HTMLInputElement>("#search");
     const genre = document.querySelector<HTMLSelectElement>("#genre");
     if (search) search.value = "";
     if (genre) genre.value = "all";
-    document.querySelectorAll<HTMLButtonElement>(".chip").forEach((chip) => {
-      chip.setAttribute("aria-pressed", String(chip.dataset.value === "all"));
-    });
     redraw();
   });
   wrap.append(clear);
@@ -611,15 +469,6 @@ function emptyState(redraw: () => void): HTMLElement {
 
 function statusMessage(message: string, kind: "empty" | "error" | "" = ""): HTMLElement {
   return textEl("p", kind || "empty", message);
-}
-
-function countBy<T extends string>(games: Game[], key: (game: Game) => T): Map<T, number> {
-  const counts = new Map<T, number>();
-  for (const game of games) {
-    const value = key(game);
-    counts.set(value, (counts.get(value) ?? 0) + 1);
-  }
-  return counts;
 }
 
 function el(tag: string, className = ""): HTMLElement {
