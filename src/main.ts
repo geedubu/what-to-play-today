@@ -1,4 +1,5 @@
 import "./styles.css";
+import { createCoverArt } from "./covers";
 import {
   PLATFORM_LABELS,
   PLATFORMS,
@@ -19,6 +20,24 @@ const PLATFORM_FILTERS: Array<{ id: "all" | Platform; label: string }> = [
   { id: "all", label: "All" },
   ...PLATFORMS.map((id) => ({ id, label: PLATFORM_LABELS[id] })),
 ];
+
+const STATS_PLATFORM_ORDER: Platform[] = [
+  "web",
+  "vibe-coding",
+  "spawn",
+  "itch",
+  "steam",
+  "other",
+];
+
+const STATS_RELEASE_ORDER: ReleaseType[] = ["browser", "demo", "early-private", "full"];
+
+const STATS_RELEASE_LABELS: Record<ReleaseType, string> = {
+  browser: "Browser",
+  demo: "Demo",
+  "early-private": "Early / Private",
+  full: "Full",
+};
 
 type Filters = {
   query: string;
@@ -60,7 +79,12 @@ async function boot(root: HTMLDivElement): Promise<void> {
 
 function renderApp(root: HTMLDivElement, data: GamesFile): void {
   const page = el("div", "page");
-  page.append(renderHero(data), ...(data.isSampleData ? [renderBanner()] : []), renderToolbar(data.games));
+  page.append(
+    renderHero(data),
+    renderStats(data.games),
+    ...(data.isSampleData ? [renderBanner()] : []),
+    renderToolbar(data.games),
+  );
 
   const feed = el("main");
   feed.id = "feed";
@@ -88,6 +112,63 @@ function renderHero(data: GamesFile): HTMLElement {
   const updated = textEl("p", "updated", `Last updated ${formatUpdatedAt(data.updatedAt)}`);
   hero.append(copy, updated);
   return hero;
+}
+
+function renderStats(games: Game[]): HTMLElement {
+  const stats = el("section", "stats");
+  stats.id = "catalog-stats";
+  stats.setAttribute("aria-label", "Catalog totals");
+
+  const total = games.length;
+  const heading = el("div", "stats-heading");
+  heading.append(
+    textEl("p", "stats-total", total === 1 ? "1 Game" : `${total} Games`),
+    textEl("p", "stats-filter", `Showing ${total} of ${total}`),
+  );
+  heading.querySelector(".stats-filter")?.setAttribute("hidden", "");
+
+  const platformCounts = countBy(games, (game) => game.platform);
+  const releaseCounts = countBy(games, (game) => game.releaseType);
+
+  stats.append(
+    heading,
+    statsGroup(
+      "Platforms",
+      STATS_PLATFORM_ORDER.flatMap((platform) => {
+        const count = platformCounts.get(platform) ?? 0;
+        return count > 0 ? [`${PLATFORM_LABELS[platform]} ${count}`] : [];
+      }),
+    ),
+    statsGroup(
+      "Release types",
+      STATS_RELEASE_ORDER.flatMap((releaseType) => {
+        const count = releaseCounts.get(releaseType) ?? 0;
+        return count > 0 ? [`${STATS_RELEASE_LABELS[releaseType]} ${count}`] : [];
+      }),
+    ),
+  );
+
+  return stats;
+}
+
+function statsGroup(label: string, items: string[]): HTMLElement {
+  const group = el("div", "stats-group");
+  group.append(textEl("p", "stats-label", label));
+  const row = el("div", "stats-pills");
+  for (const item of items) {
+    row.append(textEl("span", "stats-pill", item));
+  }
+  group.append(row);
+  return group;
+}
+
+function updateStatsFilter(visibleCount: number, totalCount: number): void {
+  const filter = document.querySelector<HTMLElement>(".stats-filter");
+  if (!filter) return;
+
+  const active = filtersActive();
+  filter.hidden = !active;
+  filter.textContent = `Showing ${visibleCount} of ${totalCount}`;
 }
 
 function renderBanner(): HTMLElement {
@@ -198,12 +279,17 @@ function renderFeed(feed: HTMLElement, games: Game[], redraw: () => void): void 
     .filter(matchesFilters)
     .sort((a, b) => Date.parse(b.spottedAt) - Date.parse(a.spottedAt));
 
+  updateStatsFilter(visible.length, games.length);
   feed.replaceChildren();
   feed.append(
     textEl(
       "p",
       "result-meta",
-      visible.length === 1 ? "1 game" : `${visible.length} games`,
+      filtersActive()
+        ? `Showing ${visible.length} of ${games.length}`
+        : visible.length === 1
+          ? "1 game"
+          : `${visible.length} games`,
     ),
   );
 
@@ -229,7 +315,11 @@ function renderCard(game: Game): HTMLElement {
   card.append(renderThumb(game));
 
   const body = el("div", "card-body");
-  body.append(textEl("h3", "", game.title), renderBadges(game), renderCreator(game));
+  body.append(textEl("h3", "", game.title), renderBadges(game));
+
+  const creator = renderCreator(game);
+  if (creator) body.append(creator);
+
   body.append(textEl("p", "description", game.description), renderMeta(game));
 
   const playUrl = safeHttpUrl(game.url);
@@ -257,54 +347,14 @@ function renderThumb(game: Game): HTMLElement {
     img.alt = "";
     img.loading = "lazy";
     img.addEventListener("error", () => {
-      thumb.replaceChildren(fallbackGraphic());
+      thumb.replaceChildren(createCoverArt(game));
     });
     thumb.append(img);
     return thumb;
   }
 
-  thumb.append(fallbackGraphic());
+  thumb.append(createCoverArt(game));
   return thumb;
-}
-
-function fallbackGraphic(): HTMLElement {
-  const wrap = el("div", "fallback");
-  wrap.setAttribute("aria-hidden", "true");
-
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 72 72");
-  svg.setAttribute("fill", "none");
-
-  const screen = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-  screen.setAttribute("x", "10");
-  screen.setAttribute("y", "18");
-  screen.setAttribute("width", "52");
-  screen.setAttribute("height", "34");
-  screen.setAttribute("rx", "10");
-  screen.setAttribute("stroke", "currentColor");
-  screen.setAttribute("stroke-width", "3");
-
-  const left = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  left.setAttribute("cx", "26");
-  left.setAttribute("cy", "35");
-  left.setAttribute("r", "4");
-  left.setAttribute("fill", "currentColor");
-
-  const right = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  right.setAttribute("cx", "46");
-  right.setAttribute("cy", "35");
-  right.setAttribute("r", "4");
-  right.setAttribute("fill", "currentColor");
-
-  const stand = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  stand.setAttribute("d", "M28 54h16");
-  stand.setAttribute("stroke", "currentColor");
-  stand.setAttribute("stroke-width", "3");
-  stand.setAttribute("stroke-linecap", "round");
-
-  svg.append(screen, left, right, stand);
-  wrap.append(svg);
-  return wrap;
 }
 
 function renderBadges(game: Game): HTMLElement {
@@ -312,31 +362,39 @@ function renderBadges(game: Game): HTMLElement {
   badges.append(
     textEl("span", "badge", RELEASE_LABELS[game.releaseType]),
     textEl("span", "badge", PLATFORM_LABELS[game.platform]),
-    textEl("span", "badge", game.genre),
   );
+  if (game.genre.trim()) {
+    badges.append(textEl("span", "badge", game.genre));
+  }
   return badges;
 }
 
-function renderCreator(game: Game): HTMLElement {
+function renderCreator(game: Game): HTMLElement | null {
+  const name = game.creatorName.trim();
+  const bio = game.creatorBio.trim();
+  if (!name && !bio) return null;
+
   const creator = el("p", "creator");
   const profileUrl = safeHttpUrl(game.creatorUrl);
 
-  if (profileUrl) {
-    const link = document.createElement("a");
-    link.className = "creator-link";
-    link.href = profileUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = game.creatorName;
-    creator.append(link);
-  } else {
-    const name = document.createElement("strong");
-    name.textContent = game.creatorName;
-    creator.append(name);
+  if (name) {
+    if (profileUrl) {
+      const link = document.createElement("a");
+      link.className = "creator-link";
+      link.href = profileUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = name;
+      creator.append(link);
+    } else {
+      const label = document.createElement("strong");
+      label.textContent = name;
+      creator.append(label);
+    }
   }
 
-  if (game.creatorBio) {
-    creator.append(document.createTextNode(` · ${game.creatorBio}`));
+  if (bio) {
+    creator.append(document.createTextNode(name ? ` · ${bio}` : bio));
   }
 
   return creator;
@@ -347,13 +405,14 @@ function renderMeta(game: Game): HTMLElement {
   meta.append(textEl("span", "", `Spotted ${formatSpottedAt(game.spottedAt)}`));
 
   const sourceUrl = safeHttpUrl(game.sourceUrl);
+  const sourceLabel = game.sourceLabel.trim();
   if (sourceUrl) {
     const source = document.createElement("a");
     source.className = "source-link";
     source.href = sourceUrl;
     source.target = "_blank";
     source.rel = "noopener noreferrer";
-    source.textContent = game.sourceLabel || "Source";
+    source.textContent = sourceLabel || "Source";
     meta.append(source);
   }
 
@@ -382,6 +441,15 @@ function matchesFilters(game: Game): boolean {
     .toLowerCase();
 
   return haystack.includes(query);
+}
+
+function filtersActive(): boolean {
+  return (
+    state.query.trim() !== "" ||
+    state.releaseType !== "all" ||
+    state.platform !== "all" ||
+    state.genre !== "all"
+  );
 }
 
 function groupByDay(games: Game[]): Array<[string, Game[]]> {
@@ -562,6 +630,15 @@ function emptyState(redraw: () => void): HTMLElement {
 
 function statusMessage(message: string, kind: "empty" | "error" | "" = ""): HTMLElement {
   return textEl("p", kind || "empty", message);
+}
+
+function countBy<T extends string>(games: Game[], key: (game: Game) => T): Map<T, number> {
+  const counts = new Map<T, number>();
+  for (const game of games) {
+    const value = key(game);
+    counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
+  return counts;
 }
 
 function el(tag: string, className = ""): HTMLElement {

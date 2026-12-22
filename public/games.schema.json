@@ -66,7 +66,10 @@
           "type": "string",
           "description": "One or two concise sentences. Cards clamp this to two lines."
         },
-        "creatorName": { "type": "string", "minLength": 1 },
+        "creatorName": {
+          "type": "string",
+          "description": "Creator display name. Use an empty string if unknown."
+        },
         "creatorBio": {
           "type": "string",
           "description": "Short creator description, e.g. Solo indie dev. Use an empty string if unknown."
@@ -77,7 +80,7 @@
         },
         "thumbnailUrl": {
           "type": "string",
-          "description": "http(s) image URL, a site-relative path such as /thumbnails/example.svg, or an empty string to use the fallback graphic."
+          "description": "http(s) image URL, a site-relative path such as /thumbnails/example.svg, or an empty string to use generated cover artwork."
         },
         "sourceUrl": {
           "type": "string",
