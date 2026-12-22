@@ -339,20 +339,6 @@ function renderCard(game: Game): HTMLElement {
 
 function renderThumb(game: Game): HTMLElement {
   const thumb = el("div", "thumb");
-  const imageUrl = safeHttpUrl(game.thumbnailUrl) ?? localAssetUrl(game.thumbnailUrl);
-
-  if (imageUrl) {
-    const img = document.createElement("img");
-    img.src = imageUrl;
-    img.alt = "";
-    img.loading = "lazy";
-    img.addEventListener("error", () => {
-      thumb.replaceChildren(createCoverArt(game));
-    });
-    thumb.append(img);
-    return thumb;
-  }
-
   thumb.append(createCoverArt(game));
   return thumb;
 }
@@ -594,11 +580,6 @@ function safeHttpUrl(value: string): string | null {
     return null;
   }
   return null;
-}
-
-function localAssetUrl(value: string): string | null {
-  if (!value.startsWith("/") || value.startsWith("//")) return null;
-  return value;
 }
 
 function emptyState(redraw: () => void): HTMLElement {
