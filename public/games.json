@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T23:00:55Z",
+  "updatedAt": "2026-12-22T23:06:36Z",
   "isSampleData": false,
   "games": [
     {
@@ -17,22 +17,6 @@
       "sourceUrl": "https://x.com/NeseliVerem/status/2135499339153768850",
       "sourceLabel": "X post",
       "spottedAt": "2026-12-22T22:14:52Z"
-    },
-    {
-      "id": "fight-of-the-furs",
-      "title": "Fight of the Furs",
-      "url": "https://play.google.com/store/apps/details?id=com.nkusmuk.fightofthefurs",
-      "releaseType": "full",
-      "platform": "other",
-      "genre": "Strategy / Base Building",
-      "description": "A cartoon backyard base-building strategy game on Android: gather your animal army, defend your base, with Dogs vs Cats 2–4 player skirmishes and a Survival mode.",
-      "creatorName": "Bull and Banner",
-      "creatorBio": "Indie dev behind Fight of the Furs",
-      "creatorUrl": "https://x.com/BullandBanner",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/BullandBanner/status/2135497163790860638",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T22:06:14Z"
     },
     {
       "id": "poop-beetles",
@@ -65,22 +49,6 @@
       "sourceUrl": "https://x.com/vivekchauhan219/status/2135494911520829497",
       "sourceLabel": "X post",
       "spottedAt": "2026-12-22T21:57:17Z"
-    },
-    {
-      "id": "kick-rally",
-      "title": "Kick Rally: Foot Tennis",
-      "url": "https://apps.apple.com/app/id6841109623",
-      "releaseType": "full",
-      "platform": "other",
-      "genre": "Sports",
-      "description": "A free foot-tennis sports game for iPhone.",
-      "creatorName": "Doğanay Altay",
-      "creatorBio": "iOS game developer",
-      "creatorUrl": "https://x.com/Moonrise_96",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/Moonrise_96/status/2135484583453864423",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T21:16:14Z"
     },
     {
       "id": "mystery-house",
@@ -611,38 +579,6 @@
       "spottedAt": "2026-12-22T14:54:24Z"
     },
     {
-      "id": "sand-siege",
-      "title": "Sand Siege",
-      "url": "https://compiledonfriday.com/sandsiege/beta.html",
-      "releaseType": "early-private",
-      "platform": "other",
-      "genre": "Strategy",
-      "description": "Drag from castle to castle and your tiny beach critters march on their own to conquer sand castles. Free closed beta on Android.",
-      "creatorName": "Compiled on Friday",
-      "creatorBio": "Small indie studio making games with questionable judgement",
-      "creatorUrl": "https://x.com/CompiledFriday",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/CompiledFriday/status/2135376156740165783",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T14:05:23Z"
-    },
-    {
-      "id": "echoes-cognitive-training",
-      "title": "ECHOES: Cognitive Training",
-      "url": "https://play.google.com/store/apps/details?id=com.echoes.braintraining",
-      "releaseType": "full",
-      "platform": "other",
-      "genre": "Brain Training / Puzzle",
-      "description": "An Android app with 49 offline cognitive stimulation games for seniors and families, with zero ads.",
-      "creatorName": "Human Echoes",
-      "creatorBio": "Makers of the Echoes cognitive games app",
-      "creatorUrl": "https://x.com/HumanEchoesRB",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/HumanEchoesRB/status/2135372207136313523",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T13:49:42Z"
-    },
-    {
       "id": "puzzle-snug",
       "title": "Puzzle Snug",
       "url": "https://www.puzzlthink.com/en/puzzle-snug",
@@ -915,22 +851,6 @@
       "spottedAt": "2026-12-22T10:43:13Z"
     },
     {
-      "id": "staxed",
-      "title": "Staxed: Physics Stack Game",
-      "url": "https://apps.apple.com/us/app/staxed-physics-stack-game/id6758465342",
-      "releaseType": "full",
-      "platform": "other",
-      "genre": "Puzzle / Physics",
-      "description": "A physics stacking game for iPhone that works offline.",
-      "creatorName": "Control Gaming",
-      "creatorBio": "Independent UK mobile games studio",
-      "creatorUrl": "https://x.com/controlgaminguk",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/controlgaminguk/status/2135324156275433912",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T10:38:45Z"
-    },
-    {
       "id": "echoes-of-silicon",
       "title": "ロイダーの影 -Echoes of Silicon-",
       "url": "https://nerihanpen.itch.io/echoesofsilicon",
@@ -993,22 +913,6 @@
       "sourceUrl": "https://x.com/DJeronemoGaming/status/2135314556725424299",
       "sourceLabel": "X post",
       "spottedAt": "2026-12-22T10:00:37Z"
-    },
-    {
-      "id": "glo-tile-flow",
-      "title": "Glo Tile Flow",
-      "url": "https://apps.apple.com/in/app/glo-tile-flow/id6827117774",
-      "releaseType": "full",
-      "platform": "other",
-      "genre": "Puzzle",
-      "description": "A tile puzzle game for iPhone.",
-      "creatorName": "Shyam Sachdeo",
-      "creatorBio": "Makes iOS games for fun",
-      "creatorUrl": "https://x.com/ShyamSachdeo",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/ShyamSachdeo/status/2135313968336195820",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T09:58:16Z"
     },
     {
       "id": "flag-and-fire",
@@ -1171,22 +1075,6 @@
       "spottedAt": "2026-12-22T06:48:10Z"
     },
     {
-      "id": "rock-smash-simulation",
-      "title": "Rock Smash Simulation",
-      "url": "https://apps.apple.com/in/app/rock-smash-simulation/id6847124957",
-      "releaseType": "full",
-      "platform": "other",
-      "genre": "Simulation",
-      "description": "A rock-smashing simulation game for iPhone.",
-      "creatorName": "Jamal Ud Din",
-      "creatorBio": "iOS game developer",
-      "creatorUrl": "https://x.com/JML_PTI",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/JML_PTI/status/2135264992568230070",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T06:43:40Z"
-    },
-    {
       "id": "tpose-avoid-crash",
       "title": "TposeAvoidCrash",
       "url": "https://tansani.itch.io/tposeavoidcrash",
@@ -1203,22 +1091,6 @@
       "spottedAt": "2026-12-22T06:25:26Z"
     },
     {
-      "id": "ai-era-story",
-      "title": "AI Era Story",
-      "url": "https://apps.apple.com/app/id6846270526",
-      "releaseType": "full",
-      "platform": "other",
-      "genre": "Simulation",
-      "description": "A pixel-art AI startup sim for iPhone and iPad with offline play, built around decisions like your first payroll.",
-      "creatorName": "房子澄 (Zi Fang)",
-      "creatorBio": "Indie developer of AI Era Story",
-      "creatorUrl": "https://x.com/zi_fang23647",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/zi_fang23647/status/2135257509757595959",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T06:13:56Z"
-    },
-    {
       "id": "the-narrator-is-hunting-you",
       "title": "The Narrator Is Hunting You",
       "url": "https://unscriptedojash.itch.io/thenarratorishuntingyou",
@@ -1233,22 +1105,6 @@
       "sourceUrl": "https://x.com/unscriptedojash/status/2135256669684990284",
       "sourceLabel": "X post",
       "spottedAt": "2026-12-22T06:10:35Z"
-    },
-    {
-      "id": "dead-passage",
-      "title": "Dead Passage: Zombie Shooter",
-      "url": "https://play.google.com/store/apps/details?id=com.maxjax.deadpassage",
-      "releaseType": "full",
-      "platform": "other",
-      "genre": "Shooter",
-      "description": "A free offline on-rails zombie shooter for Android: blast the horde, ride a tank and take down giant bosses.",
-      "creatorName": "Two Cat Dev",
-      "creatorBio": "AI-assisted indie dev using Claude Code",
-      "creatorUrl": "https://x.com/MaxJaxGames",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/MaxJaxGames/status/2135256018925805889",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T06:08:00Z"
     },
     {
       "id": "catch-me-wooo",
@@ -1441,22 +1297,6 @@
       "sourceUrl": "https://x.com/smoskyyy/status/2135236159966162983",
       "sourceLabel": "X post",
       "spottedAt": "2026-12-22T04:49:05Z"
-    },
-    {
-      "id": "hello-heaven-demon-defense",
-      "title": "Hello Heaven: Demon Defense",
-      "url": "https://helloheaven.returnj.com/en/",
-      "releaseType": "full",
-      "platform": "other",
-      "genre": "Tower Defense / Merge",
-      "description": "A merge tower defense game where the Demon Lord and a monster army invade Heaven; merging two monsters leaves a gap in your defence. Available on iOS and Android.",
-      "creatorName": "RETURN J",
-      "creatorBio": "Mobile game studio behind Hello Heaven: Demon Defense",
-      "creatorUrl": "https://x.com/HelloHeavenGame",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://x.com/HelloHeavenGame/status/2135234814240489924",
-      "sourceLabel": "X post",
-      "spottedAt": "2026-12-22T04:43:45Z"
     },
     {
       "id": "standing-o",
