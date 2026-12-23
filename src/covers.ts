@@ -18,7 +18,19 @@ type Composition =
   | "desert"
   | "arcade"
   | "flight"
-  | "sport";
+  | "sport"
+  | "memphis"
+  | "bauhaus"
+  | "split"
+  | "columns"
+  | "steps"
+  | "target"
+  | "zigzag"
+  | "window"
+  | "comet"
+  | "arch"
+  | "diamond"
+  | "horizon";
 
 type Palette = {
   ground: string;
@@ -52,128 +64,28 @@ const C = {
   forest: "#3D6652",
 } as const;
 
-const PALETTES: Record<Composition, Palette[]> = {
-  lantern: [
-    palette(C.espresso, "#2A2118", C.paper, C.terracotta, C.paper, C.mint, C.forest, C.ochre, "#8A4B2A"),
-    palette(C.charcoal, "#2A1E1A", C.paper, C.burnt, C.cream, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.navy, C.indigo, C.paper, C.ochre, C.cream, C.mint, C.teal, C.gold, C.terracotta),
-  ],
-  dash: [
-    palette(C.navy, C.indigo, C.indigo, C.burnt, C.paper, C.mint, C.teal, C.ochre, C.terracotta),
-    palette(C.slate, "#1A2830", C.indigo, C.terracotta, C.cream, C.mint, C.forest, C.gold, C.burnt),
-    palette(C.espresso, "#2A2118", "#3A2A22", C.ochre, C.paper, C.mint, C.teal, C.gold, C.terracotta),
-  ],
-  signal: [
-    palette(C.slate, "#162028", C.teal, C.terracotta, C.paper, C.mint, "#6F948A", C.ochre, C.burnt),
-    palette(C.navy, C.indigo, C.mint, C.ochre, C.cream, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.charcoal, "#241C18", C.teal, C.burnt, C.paper, C.mint, C.forest, C.gold, C.terracotta),
-  ],
-  orchard: [
-    palette(C.cream, "#E4D4B8", C.forest, C.terracotta, C.paper, C.mint, C.forest, C.ochre, "#B56A45"),
-    palette(C.sage, "#CDD8CE", C.forest, C.burnt, C.paper, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.paper, "#E8D7B8", C.teal, C.terracotta, C.cream, C.mint, C.forest, C.ochre, "#C9845A"),
-  ],
-  ember: [
-    palette(C.charcoal, "#261C18", "#5A4034", C.terracotta, C.paper, C.mint, C.teal, C.ochre, C.burnt),
-    palette(C.espresso, "#2A2118", "#5F351C", C.burnt, C.cream, C.mint, C.forest, C.gold, C.terracotta),
-    palette(C.navy, C.indigo, "#3A2A28", C.ochre, C.paper, C.mint, C.teal, C.gold, C.terracotta),
-  ],
-  skyline: [
-    palette(C.sky, "#73B0D4", C.indigo, C.terracotta, C.paper, C.mint, "#1F3550", "#FFF4CC", C.burnt),
-    palette("#9FCBE4", C.sky, C.navy, C.burnt, C.cream, C.mint, C.indigo, C.ochre, C.terracotta),
-    palette(C.sage, "#C9D6CB", C.indigo, C.terracotta, C.paper, C.mint, C.forest, C.ochre, C.burnt),
-  ],
-  racing: [
-    palette(C.espresso, "#2A2118", C.paper, C.burnt, C.cream, C.mint, C.teal, C.ochre, C.terracotta),
-    palette(C.navy, C.indigo, C.mint, C.ochre, C.paper, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.charcoal, "#261C18", C.ochre, C.terracotta, C.cream, C.mint, C.forest, C.gold, C.burnt),
-  ],
-  orbit: [
-    palette(C.navy, C.indigo, C.mint, C.ochre, C.paper, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.slate, "#162028", C.teal, C.burnt, C.cream, C.mint, "#6F948A", C.ochre, C.terracotta),
-    palette(C.charcoal, "#241C18", C.paper, C.terracotta, C.cream, C.mint, C.forest, C.gold, C.burnt),
-  ],
-  strategy: [
-    palette(C.espresso, "#2A2118", C.paper, C.terracotta, C.cream, C.mint, C.teal, C.ochre, "#8A4B2A"),
-    palette(C.cream, "#E4D4B8", C.indigo, C.burnt, C.paper, C.mint, C.forest, C.gold, C.terracotta),
-    palette(C.navy, C.indigo, C.ochre, C.mint, C.paper, C.mint, C.teal, C.gold, C.terracotta),
-  ],
-  ocean: [
-    palette(C.slate, "#163038", C.mint, C.ochre, C.paper, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.navy, "#1A3050", C.paper, C.terracotta, C.cream, C.mint, C.teal, C.ochre, C.burnt),
-    palette(C.sky, "#73B0D4", C.indigo, C.burnt, C.paper, C.mint, C.forest, "#FFF4CC", C.terracotta),
-  ],
-  highway: [
-    palette(C.navy, C.indigo, C.mint, C.burnt, C.paper, C.mint, C.teal, C.ochre, C.terracotta),
-    palette(C.charcoal, "#241C18", C.ochre, C.terracotta, C.cream, C.mint, C.forest, C.gold, C.burnt),
-    palette(C.slate, "#162028", C.teal, C.mint, C.paper, C.mint, "#6F948A", C.ochre, C.terracotta),
-  ],
-  tower: [
-    palette(C.espresso, "#2A2118", C.ochre, C.terracotta, C.paper, C.mint, C.teal, C.gold, "#8A4B2A"),
-    palette(C.navy, C.indigo, C.mint, C.burnt, C.cream, C.mint, C.teal, C.ochre, C.terracotta),
-    palette(C.sage, "#CDD8CE", C.indigo, C.terracotta, C.paper, C.mint, C.forest, C.gold, C.burnt),
-  ],
-  forest: [
-    palette(C.slate, "#162028", C.forest, C.ochre, C.paper, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.charcoal, "#241C18", "#3A2A24", C.terracotta, C.cream, C.mint, C.forest, C.ochre, C.burnt),
-    palette(C.navy, C.indigo, C.teal, C.mint, C.paper, C.mint, C.forest, C.gold, C.terracotta),
-  ],
-  synth: [
-    palette(C.navy, C.indigo, C.mint, C.burnt, C.paper, C.mint, C.teal, C.ochre, C.terracotta),
-    palette(C.charcoal, "#261C18", C.ochre, C.terracotta, C.cream, C.mint, C.forest, C.gold, C.burnt),
-    palette(C.espresso, "#2A2118", C.paper, C.mint, C.cream, C.mint, C.teal, C.ochre, C.terracotta),
-  ],
-  desert: [
-    palette("#E4C9A4", C.cream, C.terracotta, C.burnt, C.paper, C.mint, C.teal, C.ochre, "#8A4B2A"),
-    palette(C.espresso, "#2A2118", C.ochre, C.terracotta, C.paper, C.mint, C.forest, C.gold, C.burnt),
-    palette(C.cream, "#E4D4B8", "#8A4B2A", C.burnt, C.paper, C.mint, C.teal, C.ochre, C.terracotta),
-  ],
-  arcade: [
-    palette(C.navy, C.indigo, C.ochre, C.burnt, C.paper, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.cream, "#E4D4B8", C.indigo, C.terracotta, C.paper, C.mint, C.forest, C.ochre, C.burnt),
-    palette(C.slate, "#162028", C.mint, C.ochre, C.cream, C.mint, C.teal, C.gold, C.terracotta),
-  ],
-  flight: [
-    palette(C.sky, "#73B0D4", C.indigo, C.terracotta, C.paper, C.mint, "#1F3550", "#FFF4CC", C.burnt),
-    palette(C.navy, C.indigo, C.mint, C.ochre, C.cream, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.sage, "#C9D6CB", C.forest, C.burnt, C.paper, C.mint, C.teal, C.ochre, C.terracotta),
-  ],
-  sport: [
-    palette(C.sage, "#CDD8CE", C.forest, C.terracotta, C.paper, C.mint, C.teal, C.ochre, C.burnt),
-    palette(C.navy, C.indigo, C.mint, C.ochre, C.cream, C.mint, C.teal, C.gold, C.terracotta),
-    palette(C.cream, "#E4D4B8", C.indigo, C.burnt, C.paper, C.mint, C.forest, C.gold, C.terracotta),
-  ],
-};
-
-const KEYWORDS: Array<{ composition: Composition; words: string[]; weight: number }> = [
-  { composition: "strategy", words: ["chess", "strategy", "deduction", "logic", "match-3", "sokoban", "card", "cards"], weight: 9 },
-  { composition: "orbit", words: ["space", "orbital", "orbit", "planet", "jupiter", "jovian", "galaxy", "starship", "spaceship", "cosmos", "lunar", "asteroid", "astra", "comet", "mmorpg", "mmo"], weight: 9 },
-  { composition: "signal", words: ["radar", "signal", "radio", "hollow", "sonar", "scan", "tuned", "frequency", "artillery"], weight: 8 },
-  { composition: "ember", words: ["ember", "embers", "flame", "hearth", "foundry", "sacred fires"], weight: 8 },
-  { composition: "lantern", words: ["lantern", "clockwork", "automaton", "robot", "mechanical", "lamp", "unlit", "light and shadow"], weight: 8 },
-  { composition: "orchard", words: ["orchard", "garden", "gardening", "nature", "bee", "nectar", "farm", "fruit", "meadow", "kelp", "botanical", "flower", "cat garden", "cat petting"], weight: 8 },
-  { composition: "forest", words: ["horror", "haunted", "forest", "canopy", "nightmare", "sanatorium", "hospital", "backrooms", "unquiet", "vampire", "vampires"], weight: 9 },
-  { composition: "ocean", words: ["ocean", "sea", "sail", "sailing", "canoe", "diving", "dive", "reef", "tide", "ship", "titanic", "submarine", "harbor", "fjord", "jetski", "waterfall", "waterfalls", "boat", "boats", "lake"], weight: 8 },
-  { composition: "flight", words: ["flight", "flying", "plane", "pilot", "gliding", "glide", "aircraft", "contrail", "da40", "sparrow", "carrier"], weight: 8 },
-  { composition: "desert", words: ["desert", "canyon", "sand", "mesa", "outback", "dune", "sahara", "mirage"], weight: 8 },
-  { composition: "tower", words: ["dungeon", "isometric", "maze", "labyrinth", "tower", "castle", "crypt", "spire"], weight: 8 },
-  { composition: "synth", words: ["music", "lofi", "synth", "audio", "piano", "soundtrack"], weight: 6 },
-  { composition: "sport", words: ["hockey", "football", "cricket", "pool", "soccer", "sport", "sports", "beyblade"], weight: 8 },
-  { composition: "racing", words: ["racing", "race", "kart", "prix", "formula", "rally", "drift", "superbike", "motorsport"], weight: 7 },
-  { composition: "dash", words: ["downhill", "mountain", "ski", "skiing", "snowboard", "snowboarding", "skate", "skateboard", "skateboarding", "sled", "sledding", "bike", "biking", "runner", "dash", "skijoring", "skijor", "couloir"], weight: 9 },
-  { composition: "highway", words: ["driving", "drive", "cyber", "neon", "highway", "nightclub", "off-road", "offroad", "jeep", "shooter", "fps", "firefight"], weight: 6 },
-  { composition: "skyline", words: ["platformer", "parkour", "skyline", "rooftop", "jump", "urban"], weight: 6 },
-  { composition: "arcade", words: ["arcade", "marble", "marbles", "bounce", "party", "physics", "knockout", "brawler"], weight: 6 },
-  { composition: "strategy", words: ["puzzle", "mystery"], weight: 4 },
-  { composition: "skyline", words: ["adventure", "exploration", "explore", "city"], weight: 3 },
-  { composition: "highway", words: ["action", "combat", "driving"], weight: 3 },
+const PALETTES: Palette[] = [
+  palette(C.espresso, "#2A2118", C.paper, C.terracotta, C.paper, C.mint, C.forest, C.ochre, "#8A4B2A"),
+  palette(C.navy, C.indigo, C.mint, C.ochre, C.cream, C.mint, C.teal, C.gold, C.terracotta),
+  palette(C.cream, "#E4D4B8", C.forest, C.terracotta, C.paper, C.mint, C.forest, C.ochre, "#B56A45"),
+  palette(C.sky, "#73B0D4", C.indigo, C.terracotta, C.paper, C.mint, "#1F3550", "#FFF4CC", C.burnt),
+  palette(C.sage, "#CDD8CE", C.forest, C.burnt, C.paper, C.mint, C.teal, C.gold, C.terracotta),
+  palette(C.charcoal, "#261C18", C.ochre, C.terracotta, C.cream, C.mint, C.forest, C.gold, C.burnt),
+  palette(C.terracotta, "#A84828", C.paper, C.ochre, C.cream, C.mint, C.indigo, C.gold, "#8A4B2A"),
+  palette(C.indigo, "#1A2448", C.paper, C.burnt, C.cream, C.mint, C.teal, C.ochre, C.terracotta),
+  palette(C.forest, "#2F5242", C.paper, C.ochre, C.cream, C.mint, C.teal, C.gold, C.terracotta),
+  palette(C.paper, "#E8D7B8", C.indigo, C.burnt, C.cream, C.mint, C.forest, C.ochre, C.terracotta),
+  palette(C.teal, "#4A736E", C.paper, C.ochre, C.cream, C.mint, C.indigo, C.gold, C.terracotta),
+  palette(C.slate, "#162028", C.teal, C.terracotta, C.paper, C.mint, "#6F948A", C.ochre, C.burnt),
 ];
 
-const FALLBACKS: Composition[] = [
-  "dash",
-  "skyline",
-  "signal",
+const ALL_LAYOUTS: Composition[] = [
   "lantern",
+  "dash",
+  "signal",
+  "orchard",
+  "ember",
+  "skyline",
   "racing",
   "orbit",
   "strategy",
@@ -185,18 +97,37 @@ const FALLBACKS: Composition[] = [
   "desert",
   "arcade",
   "flight",
+  "sport",
+  "memphis",
+  "bauhaus",
+  "split",
+  "columns",
+  "steps",
+  "target",
+  "zigzag",
+  "window",
+  "comet",
+  "arch",
+  "diamond",
+  "horizon",
 ];
+
+export const COVER_LAYOUT_COUNT = ALL_LAYOUTS.length;
+export const COVER_PALETTE_COUNT = PALETTES.length;
+export const COVER_MOTIF_COUNT = 4;
+export const COVER_DESIGN_COUNT =
+  COVER_LAYOUT_COUNT * COVER_PALETTE_COUNT * COVER_MOTIF_COUNT;
 
 export function createCoverArt(game: Game): SVGSVGElement {
   const hash = hashString(game.id || game.title);
-  const composition = classifyComposition(game, hash);
-  const palettes = PALETTES[composition];
-  const paletteChoice = palettes[hash % palettes.length];
+  const composition = ALL_LAYOUTS[hash % ALL_LAYOUTS.length];
+  const paletteChoice = PALETTES[(hash >>> 7) % PALETTES.length];
+  const motif = (hash >>> 13) % COVER_MOTIF_COUNT;
   const flip = ((hash >>> 3) & 1) === 1;
   const shiftX = ((hash >>> 5) % 17) - 8;
   const shiftY = ((hash >>> 9) % 11) - 5;
-  const scale = 0.94 + ((hash >>> 13) % 9) * 0.015;
-  const accentFlip = ((hash >>> 17) & 1) === 1;
+  const scale = 0.94 + ((hash >>> 17) % 9) * 0.015;
+  const accentFlip = ((hash >>> 21) & 1) === 1;
 
   const svg = svgEl("svg");
   svg.setAttribute("viewBox", "0 0 480 270");
@@ -205,6 +136,9 @@ export function createCoverArt(game: Game): SVGSVGElement {
   svg.setAttribute("focusable", "false");
   svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
   svg.dataset.composition = composition;
+  svg.dataset.palette = String((hash >>> 7) % PALETTES.length);
+  svg.dataset.motif = String(motif);
+  svg.dataset.design = `${composition}:${svg.dataset.palette}:${motif}:${flip ? "1" : "0"}`;
 
   svg.append(rect(0, 0, 480, 270, paletteChoice.ground));
 
@@ -272,84 +206,47 @@ export function createCoverArt(game: Game): SVGSVGElement {
     case "sport":
       drawSport(art, paletteChoice, accentFlip);
       break;
+    case "memphis":
+      drawMemphis(art, paletteChoice, accentFlip);
+      break;
+    case "bauhaus":
+      drawBauhaus(art, paletteChoice, accentFlip);
+      break;
+    case "split":
+      drawSplit(art, paletteChoice, accentFlip);
+      break;
+    case "columns":
+      drawColumns(art, paletteChoice, accentFlip);
+      break;
+    case "steps":
+      drawSteps(art, paletteChoice, accentFlip);
+      break;
+    case "target":
+      drawTarget(art, paletteChoice, accentFlip);
+      break;
+    case "zigzag":
+      drawZigzag(art, paletteChoice, accentFlip);
+      break;
+    case "window":
+      drawWindow(art, paletteChoice, accentFlip);
+      break;
+    case "comet":
+      drawComet(art, paletteChoice, accentFlip);
+      break;
+    case "arch":
+      drawArch(art, paletteChoice, accentFlip);
+      break;
+    case "diamond":
+      drawDiamond(art, paletteChoice, accentFlip);
+      break;
+    case "horizon":
+      drawHorizon(art, paletteChoice, accentFlip);
+      break;
   }
 
+  drawMotif(art, paletteChoice, motif, accentFlip);
   svg.append(art);
   return svg;
-}
-
-const DESCRIPTION_KEYWORDS: Array<{ composition: Composition; words: string[]; weight: number }> = [
-  { composition: "dash", words: ["downhill", "skijoring", "skijor", "skiing", "snowboard", "snowboarding", "sledding", "mountain bike", "mountain-bike"], weight: 9 },
-  { composition: "ocean", words: ["ocean", "sail", "sailing", "canoe", "diving", "reef", "waterfall", "waterfalls", "boat", "boats", "lake", "submarine", "jetski"], weight: 8 },
-  { composition: "flight", words: ["flight", "flying", "aircraft", "gliding", "cockpit", "airplane"], weight: 8 },
-  { composition: "forest", words: ["horror", "haunted", "vampire", "vampires", "nightmare"], weight: 8 },
-  { composition: "orchard", words: ["orchard", "garden", "gardening", "nectar"], weight: 8 },
-  { composition: "orbit", words: ["planet", "orbit", "orbital", "galaxy", "spaceship", "jupiter"], weight: 8 },
-  { composition: "ember", words: ["ember", "embers", "hearth", "flame"], weight: 8 },
-  { composition: "lantern", words: ["lantern", "clockwork", "automaton"], weight: 8 },
-  { composition: "signal", words: ["radar", "signal", "radio", "sonar", "artillery"], weight: 8 },
-  { composition: "strategy", words: ["chess", "puzzle", "deduction"], weight: 7 },
-  { composition: "tower", words: ["dungeon", "isometric", "labyrinth", "maze"], weight: 7 },
-  { composition: "desert", words: ["desert", "canyon", "dune", "outback"], weight: 7 },
-];
-
-const GENERIC_COMPOSITIONS = new Set<Composition>(["racing", "highway", "arcade", "skyline"]);
-
-function classifyComposition(game: Game, hash: number): Composition {
-  const primary = `${game.title} ${game.genre}`.toLowerCase();
-  const description = game.description.toLowerCase();
-  const primaryBest = bestMatch(primary, KEYWORDS);
-  const descriptionBest = bestMatch(description, DESCRIPTION_KEYWORDS);
-
-  if (descriptionBest && descriptionBest.score >= 7) {
-    if (!primaryBest || primaryBest.score < 6) {
-      return descriptionBest.composition;
-    }
-    if (GENERIC_COMPOSITIONS.has(primaryBest.composition)) {
-      return descriptionBest.composition;
-    }
-  }
-
-  if (primaryBest && primaryBest.score >= 4) return primaryBest.composition;
-  if (descriptionBest && descriptionBest.score >= 7) return descriptionBest.composition;
-  return FALLBACKS[hash % FALLBACKS.length];
-}
-
-function bestMatch(
-  text: string,
-  entries: Array<{ composition: Composition; words: string[]; weight: number }>,
-): { composition: Composition; score: number } | null {
-  const scores = new Map<Composition, number>();
-
-  for (const entry of entries) {
-    if (entry.words.some((word) => hasTerm(text, word))) {
-      scores.set(entry.composition, (scores.get(entry.composition) ?? 0) + entry.weight);
-    }
-  }
-
-  let best: Composition | null = null;
-  let bestScore = 0;
-  for (const [composition, score] of scores) {
-    if (score > bestScore) {
-      best = composition;
-      bestScore = score;
-    }
-  }
-
-  return best ? { composition: best, score: bestScore } : null;
-}
-
-function hasTerm(text: string, term: string): boolean {
-  if (term.includes(" ") || term.includes("-")) {
-    return text.includes(term);
-  }
-
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  if (term.length <= 3) {
-    return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`).test(text);
-  }
-
-  return new RegExp(`(?:^|[^a-z0-9])${escaped}[a-z0-9]*`).test(text);
 }
 
 function drawLantern(g: SVGElement, p: Palette, accentFlip: boolean): void {
@@ -521,6 +418,146 @@ function drawSport(g: SVGElement, p: Palette, accentFlip: boolean): void {
   g.append(rect(accentFlip ? 70 : 378, 78, 14, 106, p.ink));
   g.append(rect(accentFlip ? 70 : 328, 78, 64, 14, p.ink));
   g.append(strokePath("M84 184 Q240 140 396 184", p.cream, 5));
+}
+
+function drawMemphis(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  g.append(circle(accentFlip ? 118 : 362, 78, 36, p.accent));
+  g.append(polygon(accentFlip ? "300,48 368,148 232,148" : "112,48 180,148 44,148", p.gold));
+  g.append(roundRect(accentFlip ? 64 : 268, 128, 148, 42, 8, p.mint));
+  g.append(circle(accentFlip ? 340 : 140, 188, 22, p.cream));
+  g.append(circle(accentFlip ? 392 : 88, 196, 10, p.rust));
+  g.append(strokePath(accentFlip ? "M48 86 Q96 42 148 92" : "M332 86 Q380 42 432 92", p.cream, 6));
+  g.append(rect(0, 226, 480, 44, p.band));
+  g.append(circle(210, 214, 8, p.teal));
+  g.append(circle(246, 214, 8, p.accent));
+  g.append(circle(282, 214, 8, p.gold));
+}
+
+function drawBauhaus(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  g.append(circle(accentFlip ? 168 : 312, 128, 78, p.accent));
+  g.append(rect(accentFlip ? 248 : 72, 58, 160, 154, p.ink));
+  g.append(polygon(accentFlip ? "86,214 168,62 250,214" : "230,214 312,62 394,214", p.gold));
+  g.append(circle(accentFlip ? 392 : 88, 64, 18, p.mint));
+  g.append(rect(0, 228, 480, 42, p.band));
+}
+
+function drawSplit(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  g.append(polygon(accentFlip ? "0,0 480,0 480,270 0,118" : "0,0 480,0 480,118 0,270", p.band));
+  g.append(circle(accentFlip ? 132 : 348, 92, 46, p.accent));
+  g.append(polygon(accentFlip ? "268,86 356,86 312,168" : "124,86 212,86 168,168", p.gold));
+  g.append(roundRect(accentFlip ? 286 : 86, 176, 108, 28, 10, p.cream));
+  g.append(circle(accentFlip ? 92 : 388, 206, 16, p.mint));
+}
+
+function drawColumns(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  const fills = accentFlip
+    ? [p.ink, p.teal, p.band, p.accent, p.forest]
+    : [p.band, p.accent, p.ink, p.teal, p.forest];
+  fills.forEach((fill, index) => {
+    g.append(rect(index * 96, 0, 96, 270, fill));
+  });
+  g.append(circle(48, accentFlip ? 78 : 188, 22, p.cream));
+  g.append(circle(240, 135, 28, p.gold));
+  g.append(circle(432, accentFlip ? 188 : 78, 18, p.mint));
+}
+
+function drawSteps(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  const fills = [p.ink, p.teal, p.accent, p.gold, p.mint];
+  for (let i = 0; i < 5; i += 1) {
+    const x = accentFlip ? 36 + i * 78 : 52 + i * 78;
+    const y = accentFlip ? 48 + i * 28 : 176 - i * 28;
+    g.append(rect(x, y, 70, 270 - y, fills[i]));
+  }
+  g.append(circle(accentFlip ? 400 : 80, 52, 18, p.cream));
+}
+
+function drawTarget(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  g.append(rect(78, 28, 324, 214, p.band));
+  g.append(rect(118, 52, 244, 166, p.ink));
+  g.append(rect(158, 76, 164, 118, p.teal));
+  g.append(circle(240, 135, accentFlip ? 36 : 28, p.accent));
+  g.append(circle(240, 135, 12, p.cream));
+  g.append(circle(accentFlip ? 86 : 394, 48, 16, p.gold));
+}
+
+function drawZigzag(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  g.append(polygon("0,78 60,38 120,78 180,38 240,78 300,38 360,78 420,38 480,78 480,118 420,78 360,118 300,78 240,118 180,78 120,118 60,78 0,118", p.accent));
+  g.append(polygon("0,148 60,108 120,148 180,108 240,148 300,108 360,148 420,108 480,148 480,188 420,148 360,188 300,148 240,188 180,148 120,188 60,148 0,188", p.gold));
+  g.append(circle(accentFlip ? 92 : 388, 214, 20, p.mint));
+  g.append(rect(0, 236, 480, 34, p.band));
+}
+
+function drawWindow(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  const fills = accentFlip
+    ? [p.accent, p.ink, p.gold, p.teal, p.mint, p.rust]
+    : [p.ink, p.gold, p.teal, p.accent, p.rust, p.mint];
+  for (let row = 0; row < 2; row += 1) {
+    for (let col = 0; col < 3; col += 1) {
+      g.append(roundRect(54 + col * 128, 42 + row * 96, 108, 78, 10, fills[row * 3 + col]));
+    }
+  }
+  g.append(rect(0, 236, 480, 34, p.band));
+}
+
+function drawComet(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  g.append(polygon(accentFlip ? "0,42 480,168 480,214 0,88" : "0,168 480,42 480,88 0,214", p.band));
+  g.append(circle(accentFlip ? 118 : 362, accentFlip ? 168 : 102, 42, p.accent));
+  g.append(circle(accentFlip ? 196 : 284, accentFlip ? 132 : 138, 16, p.gold));
+  g.append(circle(accentFlip ? 248 : 232, accentFlip ? 108 : 162, 10, p.mint));
+  g.append(circle(accentFlip ? 292 : 188, accentFlip ? 88 : 182, 7, p.cream));
+  g.append(rect(0, 228, 480, 42, p.ink));
+}
+
+function drawArch(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  g.append(path("M96 222 V132 C96 62 384 62 384 132 V222 Z", p.ink));
+  g.append(path("M138 222 V140 C138 92 342 92 342 140 V222 Z", p.band));
+  g.append(circle(240, 148, 28, p.accent));
+  g.append(circle(accentFlip ? 86 : 394, 58, 20, p.gold));
+  g.append(rect(0, 222, 480, 48, p.teal));
+  g.append(roundRect(188, 188, 104, 16, 6, p.cream));
+}
+
+function drawDiamond(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  g.append(polygon("240,28 392,135 240,242 88,135", p.ink));
+  g.append(polygon("240,62 344,135 240,208 136,135", p.teal));
+  g.append(polygon("240,96 296,135 240,174 184,135", p.accent));
+  g.append(circle(accentFlip ? 78 : 402, 54, 16, p.gold));
+  g.append(circle(accentFlip ? 402 : 78, 216, 12, p.mint));
+  g.append(rect(0, 236, 480, 34, p.band));
+}
+
+function drawHorizon(g: SVGElement, p: Palette, accentFlip: boolean): void {
+  g.append(rect(0, 0, 480, 78, p.band));
+  g.append(rect(0, 78, 480, 64, p.teal));
+  g.append(rect(0, 142, 480, 64, p.ink));
+  g.append(rect(0, 206, 480, 64, p.forest));
+  g.append(circle(accentFlip ? 108 : 372, 78, 34, p.gold));
+  g.append(polygon(accentFlip ? "300,142 348,86 396,142" : "84,142 132,86 180,142", p.accent));
+  g.append(roundRect(196, 188, 88, 14, 6, p.cream));
+}
+
+function drawMotif(g: SVGElement, p: Palette, motif: number, accentFlip: boolean): void {
+  if (motif === 0) return;
+
+  if (motif === 1) {
+    const x = accentFlip ? 36 : 420;
+    g.append(circle(x, 36, 7, p.cream));
+    g.append(circle(x, 56, 7, p.accent));
+    g.append(circle(x, 76, 7, p.gold));
+    return;
+  }
+
+  if (motif === 2) {
+    const x = accentFlip ? 28 : 412;
+    g.append(roundRect(x, 198, 40, 8, 3, p.cream));
+    g.append(roundRect(x, 212, 28, 8, 3, p.mint));
+    g.append(roundRect(x, 226, 36, 8, 3, p.accent));
+    return;
+  }
+
+  const x = accentFlip ? 42 : 438;
+  g.append(polygon(`${x},214 ${x + 18},246 ${x - 18},246`, p.gold));
+  g.append(circle(x, 196, 8, p.mint));
 }
 
 function palette(
