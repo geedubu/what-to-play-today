@@ -51,24 +51,8 @@
       "spottedAt": "2026-12-23T18:30:00Z"
     },
     {
-      "id": "claude-artifact-ad1agixsazwap4y6p6zkca",
-      "title": "Claude Artifact (Ad1AgixsAzWAp4y6p6zkCA)",
-      "url": "https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA",
-      "releaseType": "browser",
-      "platform": "vibe-coding",
-      "genre": "",
-      "description": "A browser game shared as a Claude artifact.",
-      "creatorName": "",
-      "creatorBio": "",
-      "creatorUrl": "",
-      "thumbnailUrl": "",
-      "sourceUrl": "https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA",
-      "sourceLabel": "Shared by G",
-      "spottedAt": "2026-12-23T18:30:00Z"
-    },
-    {
-      "id": "claude-artifact-j9wbbssmvm3obrttrwsclng",
-      "title": "Claude Artifact (J9WBBSmVM3oBrTTrwsCLNG)",
+      "id": "tetherline",
+      "title": "TETHERLINE",
       "url": "https://claude.ai/artifact/J9WBBSmVM3oBrTTrwsCLNG",
       "releaseType": "browser",
       "platform": "vibe-coding",
